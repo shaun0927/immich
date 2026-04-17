@@ -14,7 +14,7 @@ class LoginCredentialDto {
   /// Returns a new [LoginCredentialDto] instance.
   LoginCredentialDto({
     required this.email,
-    this.linkToken,
+    this.oauthLinkToken,
     required this.password,
   });
 
@@ -28,7 +28,7 @@ class LoginCredentialDto {
   /// source code must fall back to having a nullable type.
   /// Consider adding a "default:" property in the specification file to hide this note.
   ///
-  String? linkToken;
+  String? oauthLinkToken;
 
   /// User password
   String password;
@@ -36,26 +36,26 @@ class LoginCredentialDto {
   @override
   bool operator ==(Object other) => identical(this, other) || other is LoginCredentialDto &&
     other.email == email &&
-    other.linkToken == linkToken &&
+    other.oauthLinkToken == oauthLinkToken &&
     other.password == password;
 
   @override
   int get hashCode =>
     // ignore: unnecessary_parenthesis
     (email.hashCode) +
-    (linkToken == null ? 0 : linkToken!.hashCode) +
+    (oauthLinkToken == null ? 0 : oauthLinkToken!.hashCode) +
     (password.hashCode);
 
   @override
-  String toString() => 'LoginCredentialDto[email=$email, linkToken=$linkToken, password=$password]';
+  String toString() => 'LoginCredentialDto[email=$email, oauthLinkToken=$oauthLinkToken, password=$password]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'email'] = this.email;
-    if (this.linkToken != null) {
-      json[r'linkToken'] = this.linkToken;
+    if (this.oauthLinkToken != null) {
+      json[r'oauthLinkToken'] = this.oauthLinkToken;
     } else {
-    //  json[r'linkToken'] = null;
+    //  json[r'oauthLinkToken'] = null;
     }
       json[r'password'] = this.password;
     return json;
@@ -71,7 +71,7 @@ class LoginCredentialDto {
 
       return LoginCredentialDto(
         email: mapValueOfType<String>(json, r'email')!,
-        linkToken: mapValueOfType<String>(json, r'linkToken'),
+        oauthLinkToken: mapValueOfType<String>(json, r'oauthLinkToken'),
         password: mapValueOfType<String>(json, r'password')!,
       );
     }

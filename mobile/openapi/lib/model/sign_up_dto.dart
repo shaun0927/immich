@@ -14,13 +14,16 @@ class SignUpDto {
   /// Returns a new [SignUpDto] instance.
   SignUpDto({
     required this.email,
-    this.linkToken,
     required this.name,
+    this.oauthLinkToken,
     required this.password,
   });
 
   /// User email
   String email;
+
+  /// User name
+  String name;
 
   /// OAuth link token to consume on successful login
   ///
@@ -29,10 +32,7 @@ class SignUpDto {
   /// source code must fall back to having a nullable type.
   /// Consider adding a "default:" property in the specification file to hide this note.
   ///
-  String? linkToken;
-
-  /// User name
-  String name;
+  String? oauthLinkToken;
 
   /// User password
   String password;
@@ -40,30 +40,30 @@ class SignUpDto {
   @override
   bool operator ==(Object other) => identical(this, other) || other is SignUpDto &&
     other.email == email &&
-    other.linkToken == linkToken &&
     other.name == name &&
+    other.oauthLinkToken == oauthLinkToken &&
     other.password == password;
 
   @override
   int get hashCode =>
     // ignore: unnecessary_parenthesis
     (email.hashCode) +
-    (linkToken == null ? 0 : linkToken!.hashCode) +
     (name.hashCode) +
+    (oauthLinkToken == null ? 0 : oauthLinkToken!.hashCode) +
     (password.hashCode);
 
   @override
-  String toString() => 'SignUpDto[email=$email, linkToken=$linkToken, name=$name, password=$password]';
+  String toString() => 'SignUpDto[email=$email, name=$name, oauthLinkToken=$oauthLinkToken, password=$password]';
 
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
       json[r'email'] = this.email;
-    if (this.linkToken != null) {
-      json[r'linkToken'] = this.linkToken;
-    } else {
-    //  json[r'linkToken'] = null;
-    }
       json[r'name'] = this.name;
+    if (this.oauthLinkToken != null) {
+      json[r'oauthLinkToken'] = this.oauthLinkToken;
+    } else {
+    //  json[r'oauthLinkToken'] = null;
+    }
       json[r'password'] = this.password;
     return json;
   }
@@ -78,8 +78,8 @@ class SignUpDto {
 
       return SignUpDto(
         email: mapValueOfType<String>(json, r'email')!,
-        linkToken: mapValueOfType<String>(json, r'linkToken'),
         name: mapValueOfType<String>(json, r'name')!,
+        oauthLinkToken: mapValueOfType<String>(json, r'oauthLinkToken'),
         password: mapValueOfType<String>(json, r'password')!,
       );
     }
